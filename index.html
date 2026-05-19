@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/react.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>ChatBuddy - Premium Local Chatbot</title>
+    
+    <!-- SEO Optimization -->
+    <meta name="description" content="ChatBuddy is an ultra-premium, local glassmorphic chatbot interface running securely online using React, Ollama, Gemma, and Llava." />
+    
+    <!-- External Icon & Typography Packs -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/tokyo-night-dark.min.css" />
+    
+    <!-- PWA Application Manifest and Mobile Optimization -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ChatBuddy" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- PDF.js Client-Side Extraction Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  </head>
+  <body>
+    <!-- Starfield Backdrop Canvas -->
+    <canvas id="space-canvas"></canvas>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- PWA Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('ChatBuddy Service Worker active!', reg.scope))
+            .catch(err => console.error('PWA register failure:', err));
+        });
+      }
+    </script>
+  </body>
+</html>
